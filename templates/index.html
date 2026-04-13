@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRONAI – AI Agricultural Drone Intelligence System</title>
+  <meta name="description" content="AI-powered agricultural drone intelligence platform for leaf disease detection, VARI analysis, obstacle detection, and crop advisory." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+        <path d="M20 8L14 14H10V18L8 20L10 22V26H14L20 32L26 26H30V22L32 20L30 18V14H26L20 8Z" fill="url(#logoGrad)" opacity="0.9"/>
+        <circle cx="20" cy="20" r="4" fill="white"/>
+        <defs>
+          <linearGradient id="logoGrad" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#22c55e"/>
+            <stop offset="1" stop-color="#16a34a"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <span class="nav-title">DRON<span class="highlight">AI</span></span>
+  </div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-section="home" id="tab-home">🏠 Home</button>
+    <button class="nav-tab" data-section="leaf" id="tab-leaf">🌿 Leaf Disease</button>
+    <button class="nav-tab" data-section="vari" id="tab-vari">🌾 VARI Analysis</button>
+    <button class="nav-tab" data-section="obstacle" id="tab-obstacle">🚁 Obstacle Detection</button>
+    <button class="nav-tab" data-section="rag" id="tab-rag">🤖 AI Advisor</button>
+  </div>
+  <div class="nav-status">
+    <span class="status-dot"></span>
+    <span class="status-text">System Online</span>
+  </div>
+</nav>
+
+<!-- ═══════════════════ SECTION: HOME ═══════════════════ -->
+<section class="page-section active" id="section-home">
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered Precision Agriculture
+      </div>
+      <h1 class="hero-title">
+        AI Agricultural<br/>
+        <span class="gradient-text">Drone Intelligence</span><br/>
+        System
+      </h1>
+      <p class="hero-subtitle">
+        Multi-model ensemble AI for real-time crop disease detection, vegetation health mapping,
+        drone obstacle avoidance, and intelligent crop advisory — all from a single aerial image.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="switchSection('leaf')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Start Analysis
+        </button>
+        <button class="btn-ghost" onclick="switchSection('rag')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          AI Crop Advisor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature cards -->
+  <div class="features-section">
+    <div class="section-header">
+      <h2>Integrated AI Modules</h2>
+      <p>Four specialised AI pipelines working together</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card" onclick="switchSection('leaf')">
+        <div class="feature-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 8C8 10 5.9 16.17 3.82 19.82C2.24 19 1.05 17.52 1 16c0 0 1.49-7.51 7-10 5.51-2.49 9 0 9 0s0 3.51-7 5c7-2 7 5 7 5-2.55-1.27-4.99-2.47-7-5"/></svg>
+        </div>
+        <h3>Leaf Disease Detection</h3>
+        <p>3-model ensemble: YOLO mediator + segmentation + Keras CNN with smart voting logic</p>
+        <div class="feature-tags">
+          <span class="tag">Bacterial Blight</span>
+          <span class="tag">Brown Spot</span>
+          <span class="tag">Leaf Blast</span>
+        </div>
+      </div>
+      <div class="feature-card" onclick="switchSection('vari')">
+        <div class="feature-icon icon-yellow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>VARI Vegetation Analysis</h3>
+        <p>HSV-based crop health mapping with sky masking, shadow filtering & soil discrimination</p>
+        <div class="feature-tags">
+          <span class="tag">Healthy %</span>
+          <span class="tag">Stressed %</span>
+          <span class="tag">Dead %</span>
+        </div>
+      </div>
+      <div class="feature-card" onclick="switchSection('obstacle')">
+        <div class="feature-icon icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        </div>
+        <h3>Obstacle Detection</h3>
+        <p>YOLO-based real-time obstacle identification for safe drone navigation</p>
+        <div class="feature-tags">
+          <span class="tag">Poles</span>
+          <span class="tag">Vehicles</span>
+          <span class="tag">Structures</span>
+        </div>
+      </div>
+      <div class="feature-card" onclick="switchSection('rag')">
+        <div class="feature-icon icon-purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>AI Crop Advisor</h3>
+        <p>RAG-powered disease treatment recommendations with medication & cultural practice guidance</p>
+        <div class="feature-tags">
+          <span class="tag">Medications</span>
+          <span class="tag">Treatment Plans</span>
+          <span class="tag">RAG Ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Ensemble Models</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Disease Classes</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">&lt;3s</span>
+      <span class="stat-label">Inference Time</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">RAG</span>
+      <span class="stat-label">Advisory System</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: LEAF DISEASE ═══════════════════ -->
+<section class="page-section" id="section-leaf">
+  <div class="section-container">
+    <div class="section-hero">
+      <div class="section-icon icon-green">🌿</div>
+      <div>
+        <h2 class="section-title">Leaf Disease Detection</h2>
+        <p class="section-desc">Ensemble AI pipeline: YOLO mediator → spot segmentation→ Keras doctor → voting</p>
+      </div>
+    </div>
+
+    <div class="analysis-layout">
+      <!-- Upload panel -->
+      <div class="upload-panel">
+        <h3>Upload Leaf Image</h3>
+        <div class="drop-zone" id="drop-leaf" onclick="document.getElementById('input-leaf').click()">
+          <div class="drop-icon">📷</div>
+          <p class="drop-text">Drop image here or <span class="drop-link">browse</span></p>
+          <p class="drop-sub">JPG, PNG, BMP, WEBP supported</p>
+          <div class="drop-preview" id="preview-leaf"></div>
+        </div>
+        <input type="file" id="input-leaf" accept="image/*" style="display:none" onchange="previewImage('leaf', this)" />
+
+        <div class="model-info-box">
+          <div class="info-title">🧠 Ensemble Pipeline</div>
+          <div class="pipeline-steps">
+            <div class="pipe-step"><span class="pipe-num">1</span> YOLO Mediator detects leaf ROI</div>
+            <div class="pipe-step"><span class="pipe-num">2</span> YOLO Spot Seg classifies crop</div>
+            <div class="pipe-step"><span class="pipe-num">3</span> Keras Doctor CNN classifies</div>
+            <div class="pipe-step"><span class="pipe-num">4</span> Ensemble voting → Final prediction</div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-full" id="btn-leaf" onclick="runAnalysis('leaf')">
+          <span class="btn-text">Run Disease Analysis</span>
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+        </button>
+      </div>
+
+      <!-- Results panel -->
+      <div class="results-panel" id="results-leaf">
+        <div class="results-placeholder">
+          <div class="placeholder-icon">🔬</div>
+          <p>Upload an image and click <strong>Run Disease Analysis</strong> to see results</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: VARI ═══════════════════ -->
+<section class="page-section" id="section-vari">
+  <div class="section-container">
+    <div class="section-hero">
+      <div class="section-icon icon-yellow">🌾</div>
+      <div>
+        <h2 class="section-title">VARI Vegetation Analysis</h2>
+        <p class="section-desc">HSV-based crop health mapping with Vegetation Analysis & Reconstruction Index</p>
+      </div>
+    </div>
+
+    <div class="analysis-layout">
+      <div class="upload-panel">
+        <h3>Upload Field / Crop Image</h3>
+        <div class="drop-zone" id="drop-vari" onclick="document.getElementById('input-vari').click()">
+          <div class="drop-icon">🛰️</div>
+          <p class="drop-text">Drop aerial or field image or <span class="drop-link">browse</span></p>
+          <p class="drop-sub">JPG, PNG, BMP, WEBP supported</p>
+          <div class="drop-preview" id="preview-vari"></div>
+        </div>
+        <input type="file" id="input-vari" accept="image/*" style="display:none" onchange="previewImage('vari', this)" />
+
+        <div class="model-info-box">
+          <div class="info-title">🎨 Colour Coding</div>
+          <div class="legend-items">
+            <div class="legend-item"><span class="legend-dot dot-green"></span> Green = Healthy</div>
+            <div class="legend-item"><span class="legend-dot dot-yellow"></span> Yellow = Stressed</div>
+            <div class="legend-item"><span class="legend-dot dot-red"></span> Red = Dead / Damaged</div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-full" id="btn-vari" onclick="runAnalysis('vari')">
+          <span class="btn-text">Run VARI Analysis</span>
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+        </button>
+      </div>
+
+      <div class="results-panel" id="results-vari">
+        <div class="results-placeholder">
+          <div class="placeholder-icon">🗺️</div>
+          <p>Upload an image and click <strong>Run VARI Analysis</strong> to see the vegetation health map</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: OBSTACLE ═══════════════════ -->
+<section class="page-section" id="section-obstacle">
+  <div class="section-container">
+    <div class="section-hero">
+      <div class="section-icon icon-blue">🚁</div>
+      <div>
+        <h2 class="section-title">Obstacle Detection</h2>
+        <p class="section-desc">YOLO-based real-time detection for safe drone navigation and path planning</p>
+      </div>
+    </div>
+
+    <div class="analysis-layout">
+      <div class="upload-panel">
+        <h3>Upload Drone Image</h3>
+        <div class="drop-zone" id="drop-obstacle" onclick="document.getElementById('input-obstacle').click()">
+          <div class="drop-icon">📸</div>
+          <p class="drop-text">Drop image or <span class="drop-link">browse</span></p>
+          <p class="drop-sub">JPG, PNG, BMP, WEBP supported</p>
+          <div class="drop-preview" id="preview-obstacle"></div>
+        </div>
+        <input type="file" id="input-obstacle" accept="image/*" style="display:none" onchange="previewImage('obstacle', this)" />
+
+        <div class="model-info-box">
+          <div class="info-title">⚠️ Detectable Obstacles</div>
+          <div class="obstacle-tags">
+            <span class="obstacle-tag">Electric poles</span>
+            <span class="obstacle-tag">Motorcycles</span>
+            <span class="obstacle-tag">Bicycles</span>
+            <span class="obstacle-tag">Trees</span>
+            <span class="obstacle-tag">Structures</span>
+            <span class="obstacle-tag">Vehicles</span>
+            <span class="obstacle-tag">People</span>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-full" id="btn-obstacle" onclick="runAnalysis('obstacle')">
+          <span class="btn-text">Run Obstacle Detection</span>
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-14 9V3z"/></svg>
+        </button>
+      </div>
+
+      <div class="results-panel" id="results-obstacle">
+        <div class="results-placeholder">
+          <div class="placeholder-icon">🎯</div>
+          <p>Upload an image and click <strong>Run Obstacle Detection</strong> to see bounding boxes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION: RAG / AI ADVISOR ═══════════════════ -->
+<section class="page-section" id="section-rag">
+  <div class="section-container">
+    <div class="section-hero">
+      <div class="section-icon icon-purple">🤖</div>
+      <div>
+        <h2 class="section-title">AI Crop Advisor</h2>
+        <p class="section-desc">RAG-powered disease treatment recommendations — type a disease or symptom to get expert guidance</p>
+      </div>
+    </div>
+
+    <div class="rag-layout">
+      <!-- Query panel -->
+      <div class="rag-input-panel">
+        <h3>Query the Advisor</h3>
+        <p class="rag-hint">Ask about a disease by name or describe symptoms</p>
+
+        <div class="rag-examples">
+          <span class="rag-example-label">Quick examples:</span>
+          <button class="example-chip" onclick="setRagQuery('Bacterial Blight')">Bacterial Blight</button>
+          <button class="example-chip" onclick="setRagQuery('Brown Spot')">Brown Spot</button>
+          <button class="example-chip" onclick="setRagQuery('Leaf Blast')">Leaf Blast</button>
+          <button class="example-chip" onclick="setRagQuery('Healthy crop care')">Healthy crop care</button>
+        </div>
+
+        <div class="rag-input-wrap">
+          <textarea
+            id="rag-query"
+            class="rag-textarea"
+            placeholder="e.g. 'Bacterial Blight treatment' or 'yellow leaves with brown spots'..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <button class="btn-primary btn-full" id="btn-rag" onclick="runRAG()">
+          <span class="btn-text">Get AI Recommendation</span>
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+
+        <div class="rag-status-box">
+          <div class="rag-status-indicator placeholder-mode">
+            <span class="rag-status-dot"></span>
+            <span>Running in Placeholder Mode (Mock Knowledge Base)</span>
+          </div>
+          <p class="rag-future-note">🔌 Future: Connect FAISS/Chroma vector DB + LLM for live RAG</p>
+        </div>
+      </div>
+
+      <!-- RAG result panel -->
+      <div class="rag-results-panel" id="results-rag">
+        <div class="results-placeholder">
+          <div class="placeholder-icon">💊</div>
+          <p>Type a disease name and click <strong>Get AI Recommendation</strong> for treatment guidance</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ LOADING OVERLAY ══════════════════ -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-card">
+    <div class="spinner-ring"></div>
+    <div class="loading-text" id="loadingText">Running AI inference…</div>
+    <div class="loading-sub">Please wait</div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
